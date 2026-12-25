@@ -60,6 +60,11 @@ body {
   inset: 0;
 }
 
+.landing[hidden],
+.stage[hidden] {
+  display: none;
+}
+
 .landing {
   z-index: 20;
   display: grid;
@@ -197,6 +202,7 @@ body {
 .scene-reveal::after,
 .scene-gift::after,
 .scene-finale::after,
+.scene-contrast::after,
 .scene-contrast.is-tropical::after {
   content: "";
   position: absolute;
@@ -234,7 +240,9 @@ body {
 
 .eyebrow {
   color: var(--gold);
-  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  font-size: clamp(1.35rem, 6.2vw, 2.3rem);
+  max-width: 14ch;
+  line-height: 0.95;
 }
 
 .title {
@@ -252,20 +260,62 @@ body {
 }
 
 .date-huge {
-  margin: 0.2rem 0 1.2rem;
+  margin: 0.2rem 0 0.2rem;
   max-width: 100%;
   font-family: "Bebas Neue", Impact, sans-serif;
-  font-size: clamp(2.5rem, 13vw, 7.5rem);
+  font-size: clamp(4.4rem, 22vw, 8.5rem);
   letter-spacing: 0.02em;
   line-height: 0.9;
   text-transform: uppercase;
 }
 
+.date-end {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateX(-0.2em);
+  transition:
+    max-width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.45s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scene-date.is-trip .date-end {
+  max-width: 3.2em;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.date-caption {
+  margin: 0;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+}
+
+.date-range,
+.date-trip {
+  display: none;
+}
+
+.scene-date.is-trip .date-single {
+  display: none;
+}
+
+.scene-date.is-trip .date-range,
+.scene-date.is-trip .date-trip {
+  display: block;
+}
+
+.scene-date.is-trip .date-trip {
+  animation: riseIn 0.7s ease forwards;
+}
+
 .subtitle,
 .tagline,
-.times,
-.finale-tampere,
-.finale-more {
+.times {
   margin: 0;
   font-weight: 300;
 }
@@ -289,6 +339,11 @@ body {
   background: #071018;
 }
 
+.scene-contrast .photo-winter {
+  opacity: 1;
+  filter: brightness(0.74) saturate(0.9) contrast(1.04);
+}
+
 .scene-contrast .photo-indoors {
   opacity: 0;
   filter: brightness(0.62) saturate(1.15) contrast(1.05);
@@ -300,8 +355,8 @@ body {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(8, 16, 28, 0.55), rgba(5, 10, 18, 0.82)),
-    radial-gradient(circle at 50% 30%, rgba(170, 205, 230, 0.22), transparent 50%);
+    linear-gradient(180deg, rgba(8, 16, 28, 0.12), rgba(5, 10, 18, 0.32)),
+    radial-gradient(circle at 50% 30%, rgba(170, 205, 230, 0.1), transparent 50%);
   transition: opacity 0.7s ease, filter 0.7s ease;
 }
 
@@ -342,6 +397,11 @@ body {
   opacity: 1;
 }
 
+.scene-contrast.is-tropical .photo-winter {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
 .scene-contrast.is-tropical .winter-veil {
   opacity: 0;
 }
@@ -358,13 +418,14 @@ body {
 
 .scene-reveal .photo-indoors,
 .scene-finale .photo-indoors,
+.scene-gift .photo-spa,
 .scene-gift .photo-room {
   filter: brightness(0.48) saturate(1.08);
 }
 
 .scene-reveal .photo-aerial {
   opacity: 0;
-  filter: brightness(0.5);
+  filter: brightness(0.62) saturate(0.92);
   transition: opacity 0.7s ease;
 }
 
@@ -387,7 +448,7 @@ body {
 }
 
 .place {
-  font-size: clamp(2.8rem, 14vw, 7.2rem);
+  font-size: clamp(2.5rem, 12.5vw, 6.8rem);
   line-height: 0.88;
   text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
 }
@@ -398,36 +459,30 @@ body {
   color: #f3e6c8;
 }
 
-.scene-gift .photo-hottub {
+.scene-gift .photo-room {
   opacity: 0;
-  filter: brightness(0.46) saturate(1.1);
   transition: opacity 0.8s ease;
 }
 
-.scene-gift.show-spa .photo-hottub {
+.scene-gift.show-room .photo-room {
   opacity: 1;
 }
 
-.scene-gift.show-spa .photo-room {
+.scene-gift.show-room .photo-spa {
   opacity: 0;
   transition: opacity 0.8s ease;
 }
 
 .gift-details {
   display: grid;
-  gap: 0.7rem;
-  max-width: 18rem;
+  gap: 1rem;
+  max-width: 16rem;
 }
 
 .detail {
-  font-size: clamp(1.7rem, 7.4vw, 2.7rem);
+  font-size: clamp(1.9rem, 8vw, 3.1rem);
   line-height: 0.95;
   text-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-}
-
-.detail-date {
-  color: var(--gold);
-  margin-top: 0.4rem;
 }
 
 .times {
@@ -443,24 +498,52 @@ body {
 
 .finale-copy {
   display: grid;
-  gap: 0.85rem;
+  gap: 1.1rem;
   justify-items: center;
-}
-
-.finale-more {
-  font-size: clamp(1.2rem, 5vw, 1.6rem);
-  color: var(--gold);
-}
-
-.finale-tampere {
-  font-size: clamp(1.15rem, 4.6vw, 1.5rem);
+  width: min(100%, 42rem);
+  text-align: center;
 }
 
 .finale-pack {
-  margin-top: 0.6rem;
-  max-width: 12ch;
-  font-size: clamp(2.3rem, 10vw, 4.8rem);
-  line-height: 0.92;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(2.7rem, 12vw, 6.2rem);
+  letter-spacing: 0.08em;
+  line-height: 0.9;
+  text-align: center;
+}
+
+.finale-pack span {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding-left: 0.08em;
+}
+
+.finale-summary {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+}
+
+.finale-places,
+.finale-dates {
+  margin: 0;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.finale-places {
+  color: var(--gold);
+  font-size: clamp(1.35rem, 5.4vw, 1.9rem);
+}
+
+.finale-dates {
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
 }
 
 .replay {
@@ -528,6 +611,10 @@ body {
   .gift-details {
     max-width: 28rem;
   }
+
+  .eyebrow {
+    max-width: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -545,5 +632,9 @@ body {
 
   .gift.is-opening .gift-lid {
     transform: none;
+  }
+
+  .date-end {
+    transition: none;
   }
 }

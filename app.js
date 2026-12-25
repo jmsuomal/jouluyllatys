@@ -8,12 +8,13 @@
   const contrast = document.querySelector(".scene-contrast");
   const reveal = document.querySelector(".scene-reveal");
   const giftScene = document.querySelector(".scene-gift");
+  const dateScene = document.querySelector(".scene-date");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const timeline = [
     { scene: 1, duration: 4000 },
-    { scene: 2, duration: 4000 },
+    { scene: 2, duration: 6500 },
     { scene: 3, duration: 5000 },
     { scene: 4, duration: 6000 },
     { scene: 5, duration: 6000 },
@@ -50,7 +51,15 @@
     contrast.classList.toggle("is-tropical", false);
     contrast.classList.add("is-winter");
     reveal.classList.remove("show-aerial");
-    giftScene.classList.remove("show-spa");
+    giftScene.classList.remove("show-room");
+    dateScene.classList.remove("is-trip");
+
+    if (number === 2) {
+      later(() => {
+        dateScene.classList.add("is-trip");
+        whoosh(380);
+      }, reduceMotion ? 1800 : 2400);
+    }
 
     if (number === 3) {
       later(() => {
@@ -67,8 +76,8 @@
 
     if (number === 5) {
       later(() => {
-        giftScene.classList.add("show-spa");
-      }, reduceMotion ? 2800 : 3200);
+        giftScene.classList.add("show-room");
+      }, reduceMotion ? 1400 : 1600);
     }
 
     whoosh(number === 1 ? 180 : 260);
