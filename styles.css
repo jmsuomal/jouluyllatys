@@ -132,7 +132,8 @@ body {
 .landing-kicker,
 .landing-prompt,
 .eyebrow,
-.date-line,
+.date-weekday,
+.date-month,
 .place,
 .detail,
 .finale-pack {
@@ -238,63 +239,106 @@ body {
   line-height: 1.25;
 }
 
-.date-line {
+.date-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  width: min(100%, 22rem);
+}
+
+.date-pair {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+
+.date-day {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: min(7.6rem, 38vw);
+  flex: 0 0 auto;
+}
+
+.date-weekday {
   color: var(--muted);
-  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-size: clamp(0.98rem, 4.2vw, 1.35rem);
+  letter-spacing: 0.14em;
+  line-height: 1;
+  padding-left: 0.14em;
 }
 
-.date-huge {
-  margin: 0.2rem 0 0.2rem;
-  max-width: 100%;
+.date-num {
+  margin: 0;
   font-family: "Bebas Neue", Impact, sans-serif;
-  font-size: clamp(4.4rem, 22vw, 8.5rem);
-  letter-spacing: 0.02em;
-  line-height: 0.9;
-  text-transform: uppercase;
+  font-size: clamp(5.4rem, 24vw, 8.2rem);
+  letter-spacing: 0.01em;
+  line-height: 0.82;
 }
 
-.date-end {
-  display: inline-block;
+.date-bridge,
+.date-day-next {
   max-width: 0;
   opacity: 0;
   overflow: hidden;
-  transform: translateX(-0.2em);
+  transform: translateX(-0.6rem);
   transition:
-    max-width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.45s ease,
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    max-width 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.45s ease 0.12s,
+    transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.scene-date.is-trip .date-end {
-  max-width: 3.2em;
+.date-bridge {
+  align-self: center;
+  width: 1.35rem;
+  height: 2px;
+  margin: 1.35rem 0 0;
+  background: var(--gold);
+  flex: 0 0 auto;
+}
+
+.date-day-next {
+  margin-left: 0;
+}
+
+.scene-date.is-trip .date-bridge {
+  max-width: 1.35rem;
+  margin-left: 0.7rem;
+  margin-right: 0.7rem;
   opacity: 1;
-  transform: translateX(0);
+  transform: none;
 }
 
-.date-caption {
-  margin: 0;
-  font-family: "Bebas Neue", Impact, sans-serif;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-size: clamp(1.6rem, 7vw, 2.4rem);
+.scene-date.is-trip .date-day-next {
+  max-width: min(7.6rem, 38vw);
+  opacity: 1;
+  transform: none;
 }
 
-.date-range,
+.date-month {
+  margin: 0.15rem 0 0;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 6.4vw, 2.1rem);
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+}
+
 .date-trip {
-  display: none;
-}
-
-.scene-date.is-trip .date-single {
-  display: none;
-}
-
-.scene-date.is-trip .date-range,
-.scene-date.is-trip .date-trip {
-  display: block;
+  margin: 0.15rem 0 0;
+  min-height: 1.35em;
+  color: var(--gold);
+  font-size: clamp(1.1rem, 4.4vw, 1.45rem);
+  font-weight: 300;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease 0.18s, transform 0.55s ease 0.18s;
 }
 
 .scene-date.is-trip .date-trip {
-  animation: riseIn 0.7s ease forwards;
+  opacity: 1;
+  transform: none;
 }
 
 .subtitle,
@@ -401,7 +445,6 @@ body {
 }
 
 .scene-reveal .photo-indoors,
-.scene-finale .photo-indoors,
 .scene-gift .photo-spa,
 .scene-gift .photo-room {
   filter: brightness(0.48) saturate(1.08);
@@ -476,8 +519,10 @@ body {
   line-height: 1.5;
 }
 
-.scene-finale .photo-indoors {
-  filter: brightness(0.38) saturate(1.05);
+.scene-finale .photo-hottub {
+  background-position: 14% center;
+  background-repeat: no-repeat;
+  filter: brightness(0.5) saturate(1.08);
 }
 
 .finale-copy {
@@ -591,6 +636,25 @@ body {
   }
 }
 
+@media (max-width: 359px) {
+  .date-day {
+    width: 34vw;
+  }
+
+  .scene-date.is-trip .date-day-next {
+    max-width: 34vw;
+  }
+
+  .scene-date.is-trip .date-bridge {
+    margin-left: 0.4rem;
+    margin-right: 0.4rem;
+  }
+
+  .date-num {
+    font-size: clamp(4.6rem, 22vw, 6.4rem);
+  }
+}
+
 @media (min-width: 800px) {
   .gift-details {
     max-width: 28rem;
@@ -598,6 +662,18 @@ body {
 
   .eyebrow {
     max-width: none;
+  }
+
+  .date-card {
+    width: min(100%, 28rem);
+  }
+
+  .date-day {
+    width: 9.2rem;
+  }
+
+  .scene-date.is-trip .date-day-next {
+    max-width: 9.2rem;
   }
 }
 
@@ -618,7 +694,9 @@ body {
     transform: none;
   }
 
-  .date-end {
+  .date-bridge,
+  .date-day-next,
+  .date-trip {
     transition: none;
   }
 }
