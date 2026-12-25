@@ -1,0 +1,549 @@
+:root {
+  --bg: #050508;
+  --ink: #f4efe6;
+  --muted: #c9c0b0;
+  --gold: #d4b36a;
+  --ice: #c5d7e6;
+  --tropic: #7ee0d6;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Outfit, system-ui, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+.grain,
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.grain {
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.landing,
+.stage,
+.scene {
+  position: fixed;
+  inset: 0;
+}
+
+.landing {
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1.1rem;
+  padding: calc(2rem + var(--safe-top)) 1.5rem calc(2rem + var(--safe-bottom));
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(212, 179, 106, 0.12), transparent 42%),
+    radial-gradient(ellipse at 50% 100%, rgba(20, 40, 50, 0.35), transparent 50%),
+    var(--bg);
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.landing.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.gift {
+  position: relative;
+  width: min(78vw, 340px);
+  height: min(72vw, 310px);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 8px;
+}
+
+.gift-glow {
+  position: absolute;
+  inset: 18% 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 201, 138, 0.28), transparent 70%);
+  filter: blur(8px);
+  animation: pulse 2.8s ease-in-out infinite;
+}
+
+.gift-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gift-lid {
+  transform-origin: 140px 110px;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gift.is-opening .gift-lid {
+  transform: translateY(-78px) rotate(-8deg);
+}
+
+.gift.is-opening .gift-glow {
+  animation: burst 0.8s ease-out forwards;
+}
+
+.landing-kicker,
+.landing-prompt,
+.eyebrow,
+.date-line,
+.place,
+.detail,
+.finale-pack {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.landing-kicker {
+  color: var(--gold);
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+}
+
+.landing-prompt {
+  color: var(--ink);
+  font-size: clamp(2rem, 8vw, 3rem);
+  animation: promptPulse 2.2s ease-in-out infinite;
+}
+
+.stage {
+  z-index: 10;
+  background: var(--bg);
+}
+
+.mute {
+  position: fixed;
+  top: calc(0.85rem + var(--safe-top));
+  right: calc(0.85rem + var(--safe-right));
+  z-index: 30;
+  border: 1px solid rgba(244, 239, 230, 0.28);
+  background: rgba(5, 5, 8, 0.45);
+  color: var(--ink);
+  font: 500 0.78rem/1 Outfit, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 0.8rem;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.scene {
+  display: grid;
+  place-items: center;
+  padding: calc(1.5rem + var(--safe-top)) calc(1.25rem + var(--safe-right))
+    calc(1.5rem + var(--safe-bottom)) calc(1.25rem + var(--safe-left));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+  overflow: hidden;
+}
+
+.scene.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.photo {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.08);
+}
+
+.scene-reveal::after,
+.scene-gift::after,
+.scene-finale::after,
+.scene-contrast.is-tropical::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 8, 0.28) 0%,
+    rgba(5, 5, 8, 0.58) 100%
+  );
+}
+
+.scene.is-active .kenburns {
+  animation: kenburns 8s ease-out forwards;
+}
+
+.scene.is-active .kenburns-slow {
+  animation-duration: 10s;
+}
+
+.scene-intro,
+.scene-date {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(212, 179, 106, 0.08), transparent 46%),
+    var(--bg);
+  text-align: center;
+}
+
+.stack {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+}
+
+.title {
+  margin: 1rem 0 0;
+  max-width: 16ch;
+  font-family: Outfit, sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 6.4vw, 2.6rem);
+  line-height: 1.25;
+}
+
+.date-line {
+  color: var(--muted);
+  font-size: clamp(1.4rem, 6vw, 2rem);
+}
+
+.date-huge {
+  margin: 0.2rem 0 1.2rem;
+  max-width: 100%;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(2.5rem, 13vw, 7.5rem);
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.subtitle,
+.tagline,
+.times,
+.finale-tampere,
+.finale-more {
+  margin: 0;
+  font-weight: 300;
+}
+
+.subtitle {
+  font-size: clamp(1.15rem, 4.6vw, 1.6rem);
+  color: var(--gold);
+}
+
+.fade-seq {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.scene.is-active .fade-seq {
+  animation: riseIn 0.8s ease forwards;
+  animation-delay: var(--d, 0s);
+}
+
+.scene-contrast {
+  background: #071018;
+}
+
+.scene-contrast .photo-indoors {
+  opacity: 0;
+  filter: brightness(0.62) saturate(1.15) contrast(1.05);
+  transition: opacity 0.7s ease;
+}
+
+.winter-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(8, 16, 28, 0.55), rgba(5, 10, 18, 0.82)),
+    radial-gradient(circle at 50% 30%, rgba(170, 205, 230, 0.22), transparent 50%);
+  transition: opacity 0.7s ease, filter 0.7s ease;
+}
+
+.contrast-copy {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.contrast-out,
+.contrast-in {
+  margin: 0;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contrast-out {
+  color: var(--ice);
+  font-size: clamp(2.4rem, 11vw, 5.2rem);
+  text-shadow: 0 0 30px rgba(160, 200, 230, 0.35);
+}
+
+.contrast-in {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff7e8;
+  font-size: clamp(2rem, 8.6vw, 4.8rem);
+  line-height: 0.95;
+  max-width: 16ch;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+}
+
+.scene-contrast.is-tropical .photo-indoors {
+  opacity: 1;
+}
+
+.scene-contrast.is-tropical .winter-veil {
+  opacity: 0;
+}
+
+.scene-contrast.is-tropical .contrast-out {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.scene-contrast.is-tropical .contrast-in {
+  opacity: 1;
+  transition: opacity 0.55s ease 0.15s;
+}
+
+.scene-reveal .photo-indoors,
+.scene-finale .photo-indoors,
+.scene-gift .photo-room {
+  filter: brightness(0.48) saturate(1.08);
+}
+
+.scene-reveal .photo-aerial {
+  opacity: 0;
+  filter: brightness(0.5);
+  transition: opacity 0.7s ease;
+}
+
+.scene-reveal.show-aerial .photo-aerial {
+  opacity: 1;
+}
+
+.scene-reveal.show-aerial .photo-indoors {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.contrast-copy,
+.reveal-copy,
+.finale-copy,
+.gift-details {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.place {
+  font-size: clamp(2.8rem, 14vw, 7.2rem);
+  line-height: 0.88;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+
+.tagline {
+  margin-top: 0.8rem;
+  font-size: clamp(1.15rem, 4.4vw, 1.55rem);
+  color: #f3e6c8;
+}
+
+.scene-gift .photo-hottub {
+  opacity: 0;
+  filter: brightness(0.46) saturate(1.1);
+  transition: opacity 0.8s ease;
+}
+
+.scene-gift.show-spa .photo-hottub {
+  opacity: 1;
+}
+
+.scene-gift.show-spa .photo-room {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.gift-details {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 18rem;
+}
+
+.detail {
+  font-size: clamp(1.7rem, 7.4vw, 2.7rem);
+  line-height: 0.95;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.detail-date {
+  color: var(--gold);
+  margin-top: 0.4rem;
+}
+
+.times {
+  margin-top: 0.5rem;
+  color: #efe6d6;
+  font-size: clamp(0.92rem, 3.6vw, 1.05rem);
+  line-height: 1.5;
+}
+
+.scene-finale .photo-indoors {
+  filter: brightness(0.38) saturate(1.05);
+}
+
+.finale-copy {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+}
+
+.finale-more {
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  color: var(--gold);
+}
+
+.finale-tampere {
+  font-size: clamp(1.15rem, 4.6vw, 1.5rem);
+}
+
+.finale-pack {
+  margin-top: 0.6rem;
+  max-width: 12ch;
+  font-size: clamp(2.3rem, 10vw, 4.8rem);
+  line-height: 0.92;
+}
+
+.replay {
+  margin-top: 0.8rem;
+  border: 1px solid rgba(244, 239, 230, 0.4);
+  background: rgba(5, 5, 8, 0.4);
+  color: var(--ink);
+  font: 500 0.85rem/1 Outfit, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes burst {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes promptPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.18) translate3d(-2%, -1.5%, 0);
+  }
+}
+
+@media (min-width: 800px) {
+  .gift-details {
+    max-width: 28rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-glow,
+  .landing-prompt,
+  .scene.is-active .kenburns,
+  .scene.is-active .fade-seq {
+    animation: none;
+  }
+
+  .scene.is-active .fade-seq {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gift.is-opening .gift-lid {
+    transform: none;
+  }
+}
