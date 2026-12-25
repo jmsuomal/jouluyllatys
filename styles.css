@@ -158,22 +158,6 @@ body {
   background: var(--bg);
 }
 
-.mute {
-  position: fixed;
-  top: calc(0.85rem + var(--safe-top));
-  right: calc(0.85rem + var(--safe-right));
-  z-index: 30;
-  border: 1px solid rgba(244, 239, 230, 0.28);
-  background: rgba(5, 5, 8, 0.45);
-  color: var(--ink);
-  font: 500 0.78rem/1 Outfit, sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.65rem 0.8rem;
-  backdrop-filter: blur(10px);
-  cursor: pointer;
-}
-
 .scene {
   display: grid;
   place-items: center;
